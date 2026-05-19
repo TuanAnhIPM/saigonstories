@@ -172,7 +172,7 @@ export default function HomePage() {
                     { name: 'Walking Food Tour *',           p1: '$38', p2: '$27', disc: '−30%', chd: '$28' },
                     { name: 'History & Culture by Scooter', p1: '$33', p2: '$28', disc: '−15%', chd: '$25' },
                     { name: 'Bites & Sights by Scooter',    p1: '$34', p2: '$29', disc: '−15%', chd: '$25' },
-                    { name: 'Seafood & Rooftop Bar',         p1: '$45', p2: '$38', disc: '−15%', chd: '$34' },
+                    { name: 'Premium 10 Tastes',              p1: '$45', p2: '$38', disc: '−15%', chd: '$34' },
                   ].map((row, i) => (
                     <tr key={row.name} className={i % 2 === 0 ? 'bg-cream' : 'bg-sand-light'}>
                       <td className="py-4 px-6 font-medium text-espresso">{row.name}</td>

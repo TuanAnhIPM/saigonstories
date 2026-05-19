@@ -95,6 +95,18 @@ export default async function TourDetailPage(props: PageProps<'/tours/[slug]'>) 
             </div>
           </div>
 
+          {/* About sections — premium tour */}
+          {tour.aboutSections && tour.aboutSections.length > 0 && (
+            <div className="flex flex-col gap-7">
+              {tour.aboutSections.map((section) => (
+                <div key={section.title}>
+                  <h3 className="font-heading text-espresso text-lg font-bold mb-2">{section.title}</h3>
+                  <p className="text-espresso-light leading-relaxed text-sm">{section.body}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Video — food tour only */}
           {slug === 'food-tour-scooter' && (
             <div>

@@ -26,6 +26,11 @@ export type TimeSlot = {
   stops: TourStop[]
 }
 
+export type AboutSection = {
+  title: string
+  body: string
+}
+
 export type Tour = {
   slug: string
   title: string
@@ -48,6 +53,7 @@ export type Tour = {
   note?: string
   minGuests?: number
   itineraryIntro?: string
+  aboutSections?: AboutSection[]
 }
 
 export const tours: Tour[] = [
@@ -501,13 +507,13 @@ export const tours: Tour[] = [
   },
   {
     slug: 'premium-seafood-rooftop',
-    title: '5 Taste + 3 Seafood & Rooftop Bar by Scooter (Evening)',
-    shortTitle: 'Seafood & Rooftop Bar',
+    title: 'Premium 10 Tastes by Scooter (Evening)',
+    shortTitle: 'Premium 10 Tastes',
     category: 'food',
     badge: 'Premium',
-    tagline: 'Street food, fresh seafood, and a rooftop bar — Saigon\'s finest evening all on one scooter ride',
-    duration: '3.5 – 4 hours',
-    departureTimes: ['05:30 PM', '06:00 PM'],
+    tagline: 'Premium Food Journey After Dark — beyond the tourist streets lies the real Saigon',
+    duration: '4 – 5 hours',
+    departureTimes: ['05:00 PM', '05:30 PM', '06:00 PM'],
     heroImage: '/images/premium/c67b2da785151e53840093ec0c9ca178.jpeg',
     galleryImages: [
       '/images/premium/att.zyWtz39HVb0vA5iJwf-8LwLgT8af-cl0iC8DmKewkEI.jpg',
@@ -525,62 +531,84 @@ export const tours: Tour[] = [
     groupDiscounts: ['15% discount for groups of 11+'],
     highlights: [
       'Experience a motorbike tour of Saigon with your own driver',
-      'Fresh seafood at a lively District 4 seafood street',
+      'Local drinks and street food',
       'Explore local life and hidden alleys away from the crowds',
-      'Savor up to 10 samples of real street food and seafood',
-      'End the evening with panoramic Saigon skyline views from a rooftop bar',
+      'Savor up to 10 samples of real street food',
+      'Make connections with friendly local guides who share fun, tastes, and stories',
     ],
     itinerary: [
       {
         number: 1,
-        title: 'A Warm Start with Bánh Canh Cua',
-        description: 'We depart from your hotel and head to a local restaurant in District 10 to enjoy Bánh Canh Cua — a comforting Vietnamese noodle soup featuring thick tapioca or rice noodles, topped with shrimp, crab, and fish cake, all brought together in a rich and velvety broth. It\'s the perfect way to warm up your stomach and begin your culinary journey.',
-        foods: ['Bánh Canh Cua (crab noodle soup)', 'Shrimp', 'Fish cake'],
+        title: 'Michelin Beef Stew Corner',
+        description: 'We begin the journey from your hotel and head to a local eatery in District 10. A traditional Vietnamese Bò Kho Gánh served from a humble street-side stall recognized by the Michelin Guide. The rich broth, tender beef, and crispy baguette create a true everyday Saigon experience that most tourists would never discover on their own.',
+        foods: ['Bò Kho Gánh (Michelin-recognized beef stew)', 'Crusty French baguette'],
       },
       {
         number: 2,
-        title: 'Colors & Street Bites at Hồ Thị Kỷ',
-        description: 'We head to Hồ Thị Kỷ Flower Market — one of the largest flower markets in Hồ Chí Minh City. Take a relaxing walk to aid digestion while filling your camera with vibrant and colorful snapshots of this lively local spot. Then we eat.',
-        foods: ['Grilled beef with betel leaves or lemongrass', 'Sweet potato balloons', 'Vietnamese pizza', 'Local drink'],
+        title: 'Sizzling Saigon Flavors',
+        description: 'As we mentioned, there will be a lot of food to come on this tour, so we hope you still have some room for Bánh Xèo. Bánh Xèo is a savory Vietnamese crepe — bright yellow and crispy, filled with shrimp, pork, and vegetables, served with sweet chili sauce and pickled sweet sauce for dipping.',
+        foods: ['Bánh Xèo (Vietnamese sizzling crepe)', 'Sweet chili dipping sauce', 'Pickled vegetables'],
       },
       {
         number: 3,
-        title: 'A Taste of Chinatown',
-        description: 'We continue into Saigon\'s vibrant Chinatown, where culture, history, and food come together in a unique atmosphere. Here, you\'ll experience Bánh Khọt or Bánh Xèo — crispy savory pancakes filled generously with fresh shrimp. Each bite offers a perfect balance of texture: from the golden crunchy shell to the soft, flavorful center. Served with fresh herbs and dipped in a light, sweet-and-sour fish sauce.',
-        foods: ['Bánh Khọt (crispy shrimp pancakes)', 'Bánh Xèo (Vietnamese crispy pancake)', 'Fresh herbs & fish sauce'],
+        title: 'Chinatown After Dark & BBQ Experience',
+        description: 'Discover the vibrant nightlife of Saigon\'s Chinatown in District 6. The experience continues with a Vietnamese BBQ dinner, where guests enjoy grilled dishes and cold beer the way locals do — lively, casual, and full of energy. We learn how to cheer like a Vietnamese: "Một, hai, ba, dzô!"',
+        foods: ['Vietnamese BBQ grilled meats', 'Cold local beer', 'Rice or vermicelli'],
       },
       {
         number: 4,
-        title: 'Saigon\'s Seafood Street Experience',
-        description: 'We continue to the lively seafood street in District 4, where locals gather for fresh, flavorful bites and a vibrant evening atmosphere. Here, you\'ll sample a selection of popular dishes — each bursting with bold, savory flavors. Paired with local beer, this stop is all about enjoying food the Vietnamese way: relaxed, social, and full of energy.',
-        foods: ['Stir-fried noodles with snails', 'Grilled scallops with cheese', 'Steamed clams with lemongrass', 'Local beer'],
+        title: 'Local Fruit Market Adventure',
+        description: 'Step into one of District 6\'s lively local fruit markets. Here, you\'ll get to handpick your own favorite fruits depending on the season. We\'ll save them for the end of the tour and enjoy them together as a fresh Vietnamese-style dessert — just as many Vietnamese families do, gathering around the table after a meal to share and connect.',
+        foods: ['Seasonal tropical fruits (mango, rambutan, mangosteen, longan, or dragon fruit)'],
       },
       {
         number: 5,
-        title: 'Skyline Indulgence',
-        description: 'To conclude the evening, we head to a stylish rooftop bar in District 1, where you can unwind and take in the breathtaking views of Saigon by night. As the city lights sparkle beneath you, enjoy a relaxing moment to reflect on the journey — its flavors, stories, and experiences. The perfect ending to a memorable evening before we comfortably take you back to your hotel.',
-        foods: ['Rooftop cocktail or drink', 'Panoramic Saigon skyline view'],
+        title: 'Saigon\'s Seafood Street & Sweet Farewell',
+        description: 'On the way to the lively seafood street in District 4, sit back and enjoy a ride through the vibrant streets of Saigon from the back of a motorbike — just like a local. Upon arrival, locals gather for fresh, flavorful bites and a vibrant evening atmosphere. You\'ll sample stir-fried noodles with snails, grilled scallops with cheese, and steamed clams with lemongrass — each bursting with bold, savory flavors. We raise a glass and learn to cheer: "Một, hai, ba, dzô!" It\'s the perfect ending to a memorable evening before we comfortably take you back to your hotel.',
+        foods: ['Stir-fried noodles with snails', 'Grilled scallops with cheese', 'Steamed clams with lemongrass', 'Local beer'],
       },
     ],
     stops: [
-      { number: 1, title: 'Bánh Canh Cua', description: 'Rich crab noodle soup — the ultimate comfort bowl to start the evening.', ingredients: 'Thick tapioca noodles, shrimp, crab, fish cake, rich velvety broth' },
-      { number: 2, title: 'Grilled Beef with Betel Leaves or Lemongrass', description: 'Aromatic, smoky and wrapped in something you\'ve never tasted before.', ingredients: 'Ground beef, lemongrass, betel leaves, pickle, BBQ sauce' },
-      { number: 3, title: 'Sweet Potato Balloons', description: 'Crispy, puffed and addictive.', ingredients: 'Sweet potato, tapioca flour, cheese powder' },
-      { number: 4, title: 'Vietnamese Pizza', description: "Saigon's legendary street snack — a flavour explosion on a single cracker.", ingredients: 'Rice paper, egg, spring onions, minced pork, sausage, dried shrimps, fried onions, mayonnaise, chilli sauce, tamarind sauce' },
-      { number: 5, title: 'Bánh Khọt or Bánh Xèo', description: 'Crispy savory pancakes filled with fresh shrimp — the pride of Chinatown.', ingredients: 'Rice flour, shrimp, coconut milk, turmeric, fresh herbs, fish sauce' },
-      { number: 6, title: 'Stir-Fried Noodles with Snails', description: 'A bold, umami-rich seafood street classic.', ingredients: 'Noodles, snails, lemongrass, chilli, garlic' },
-      { number: 7, title: 'Grilled Scallops with Cheese', description: 'Juicy scallops straight off the grill, topped with melted cheese.', ingredients: 'Fresh scallops, cheese, spring onions, garlic butter' },
-      { number: 8, title: 'Steamed Clams with Lemongrass', description: 'Fresh clams steamed in fragrant lemongrass broth.', ingredients: 'Clams, lemongrass, chilli, fresh herbs' },
+      { number: 1, title: 'Bò Kho Gánh — Michelin Beef Stew', description: 'A rich, slow-simmered beef stew recognized by the Michelin Guide — served street-side in District 10 with a crusty baguette for dipping.', ingredients: 'Tender beef, aromatic broth, five-spice, lemongrass, crispy French baguette' },
+      { number: 2, title: 'Bánh Xèo — Vietnamese Sizzling Crepe', description: 'Bright yellow, crispy and impossible to eat quietly — filled with shrimp, pork and vegetables, served with herbs and sweet chili dipping sauce.', ingredients: 'Rice flour, turmeric, shrimp, pork, bean sprouts, sweet chili sauce, pickled vegetables' },
+      { number: 3, title: 'Vietnamese BBQ — Chinatown After Dark', description: 'Saigon\'s Chinatown comes alive at night. Enjoy grilled dishes and cold beer the way locals do — lively, casual, and full of energy.', ingredients: 'Grilled pork, beef, and chicken over charcoal; rice or vermicelli' },
+      { number: 4, title: 'Local Beer — "Một, hai, ba, dzô!"', description: 'Learn how to cheer like a Vietnamese and immerse yourself in the spirit of local nightlife — in Chinatown and at the seafood street.', ingredients: 'Cold draft beer or bottle beer' },
+      { number: 5, title: 'Seasonal Tropical Fruits', description: 'Handpicked from one of District 6\'s lively local fruit markets — enjoyed together as a Vietnamese-style dessert and shared social moment.', ingredients: 'Depending on season: mango, rambutan, mangosteen, dragon fruit, longan' },
+      { number: 6, title: 'Stir-Fried Noodles with Snails', description: 'A bold, umami-rich seafood street classic from District 4\'s famous night food strip.', ingredients: 'Noodles, freshwater snails, lemongrass, chilli, garlic, fish sauce' },
+      { number: 7, title: 'Grilled Scallops with Cheese', description: 'Juicy scallops straight off the grill, topped with melted cheese and spring onions.', ingredients: 'Fresh scallops, cheese, spring onions, garlic butter' },
+      { number: 8, title: 'Steamed Clams with Lemongrass', description: 'Fresh clams steamed in a fragrant lemongrass broth — bright, clean and irresistible.', ingredients: 'Clams, lemongrass, chilli, fresh herbs' },
     ],
     inclusions: [
       'Raincoat & helmet',
       'English-speaking guide and driver',
-      'All food stops and drinks as described',
+      'All food and drink — up to 10 tastes and unlimited drinks',
       'Free hotel pickup and drop-off (Districts 1, 3 & 4)',
     ],
     exclusions: ['Personal expenses', 'Tips for guide & driver'],
-    note: 'Menu is flexible depending on food restrictions, allergies, or store opening hours.',
-    itineraryIntro: 'Our team will be informed of your hotel pickup location. If your pickup address is not in Districts 1, 3, or 4, we\'ll reach out via WhatsApp to arrange a convenient meeting point. Put your helmet on — we\'re visiting 4–5 locations to sample street food, fresh seafood, and end the night with the best view in Saigon.',
+    note: 'Menu is flexible depending on food restrictions, allergies, or the opening hours of the stores. Some spots may change due to shop or restaurant opening times.',
+    itineraryIntro: 'Our team will be informed of your hotel pickup location. If your pickup address is not in Districts 1, 3, or 4, we\'ll reach out via WhatsApp to arrange a convenient meeting point. Put your helmet on — we\'re visiting 4 to 5 locations to sample some of the most authentic food vendors in Saigon after dark.',
+    aboutSections: [
+      {
+        title: 'What Makes Us Different?',
+        body: 'Saigon Stories is more than just a food tour — it is a journey through the hidden side of Saigon after dark. While many tours follow crowded tourist routes, we take a different approach. We bring you to the places many visitors never see and where locals truly gather when the city comes alive at night. Comparing our premium experience to ordinary food tours would be like comparing apples to oranges.',
+      },
+      {
+        title: 'When Is the Best Time for This Experience?',
+        body: 'The perfect time to experience this tour is after sunset, when the weather becomes cooler and Saigon truly comes alive — a completely different city. After a long 9-to-5 workday, locals begin filling the sidewalks, street-side eateries, hidden alleys, and late-night food spots to relax, eat, drink, and spend time together. This is when Saigon feels most alive — energetic, authentic, and full of stories waiting to be discovered.',
+      },
+      {
+        title: 'Where Food Meets Local Culture',
+        body: 'Through carefully selected local food experiences, hidden late-night spots, and meaningful cultural moments, you will experience the city beyond the guidebooks. Every stop is thoughtfully chosen to create a balanced journey through Vietnamese flavors — from comforting local classics to smoky street-side grills, seafood specialties, fresh tropical fruits, and authentic dishes loved by generations of locals. You\'ll also visit selected spots recognized by Michelin Guide recommendations, alongside hidden neighborhood favorites that most food tours and travel companies often overlook.',
+      },
+      {
+        title: 'Designed for Meaningful Experiences',
+        body: 'This is not a rushed checklist of tourist dishes, and we do not believe in gimmicks or extreme food experiences. No raw meats, no unusual ingredients meant to shock tourists — just real Vietnamese food shared the way locals genuinely enjoy it every night. At Saigon Stories, we believe a memorable experience is not only about what you eat, but also about the people you share it with. Whether you are traveling solo, with friends, as a couple, or with family, you will always be welcomed with genuine care and hospitality. To us, you are not simply a customer joining a tour — you are part of the story.',
+      },
+      {
+        title: 'Our Maxim',
+        body: 'We share honestly. We eat authentically. We create real experiences and real connections.',
+      },
+    ],
   },
 ]
 

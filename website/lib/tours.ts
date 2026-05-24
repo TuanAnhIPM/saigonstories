@@ -540,8 +540,8 @@ export const tours: Tour[] = [
       {
         number: 1,
         title: 'The Hidden Local Classic',
-        description: 'We begin the journey from your hotel and head to a local eatery in District 10. A hidden late-night staple known among Saigon locals for its rich flavors, slow cooking, and the kind of comforting street-side experience visitors rarely find on their own.',
-        foods: ['Bò Kho Gánh (Michelin-recognized beef stew)', 'Crusty French baguette'],
+        description: 'We begin the journey from your hotel and head to a hidden local gem — a late-night staple known among Saigon locals for its rich flavors, slow cooking, and the kind of comforting street-side experience visitors rarely find on their own.',
+        foods: ['A rich slow-cooked local stew', 'Crusty bread'],
       },
       {
         number: 2,
@@ -553,7 +553,7 @@ export const tours: Tour[] = [
         number: 3,
         title: 'Smoke & Chinatown by Nights',
         description: 'Late-night grills, cold drinks, tiny plastic chairs, and the kind of atmosphere that makes Saigon nights unforgettable. Saigon\'s Chinatown comes alive at night. Enjoy grilled dishes and cold beer the way locals do — lively, casual, and full of energy. We learn how to cheer like a Vietnamese: "Một, hai, ba, dzô!"',
-        foods: ['Vietnamese BBQ grilled meats', 'Cold local beer', 'Rice or vermicelli'],
+        foods: ['Vietnamese BBQ grilled meats', 'Cold local beer'],
       },
       {
         number: 4,
@@ -564,8 +564,8 @@ export const tours: Tour[] = [
     ],
     stops: [
       { number: 1, title: 'The Hidden Local Classic', description: 'A hidden late-night staple known among Saigon locals for its rich flavors, slow cooking, and the kind of comforting street-side experience visitors rarely find on their own.' },
-      { number: 2, title: 'The Sizzling Street Corner', description: 'Bright yellow, crispy and impossible to eat quietly — filled with shrimp, pork and vegetables, served with herbs and sweet chili dipping sauce.', ingredients: 'Rice flour, turmeric, shrimp, pork, bean sprouts, sweet chili sauce, pickled vegetables' },
-      { number: 3, title: 'Smoke & Chinatown by Nights', description: 'Late-night grills, cold drinks, tiny plastic chairs, and the kind of atmosphere that makes Saigon nights unforgettable. Saigon\'s Chinatown comes alive at night. Enjoy grilled dishes and cold beer the way locals do — lively, casual, and full of energy.', ingredients: 'Grilled meats over charcoal, cold local beer, rice or vermicelli' },
+      { number: 2, title: 'The Sizzling Street Corner', description: 'Bright yellow, crispy and impossible to eat quietly — filled with shrimp, pork and vegetables, served with herbs and sweet chili dipping sauce.', ingredients: 'Rice flour, turmeric, shrimp, pork, bean sprouts, sweet chili sauce, pickled vegetables, shrimp spring roll' },
+      { number: 3, title: 'Smoke & Chinatown by Nights', description: 'Late-night grills, cold drinks, tiny plastic chairs, and the kind of atmosphere that makes Saigon nights unforgettable. Saigon\'s Chinatown comes alive at night. Enjoy grilled dishes and cold beer the way locals do — lively, casual, and full of energy.', ingredients: 'Grilled meats over charcoal, cold local beer' },
       { number: 4, title: 'Saigon\'s Seafood Street & Sweet Farewell', description: 'On the way to the lively seafood street in District 4, sit back and enjoy a ride through the vibrant streets of Saigon from the back of a motorbike — just like a local. Upon arrival, locals gather for fresh, flavorful bites and a vibrant evening atmosphere. You\'ll sample stir-fried noodles with snails, grilled scallops with cheese, and steamed clams with lemongrass — each bursting with bold, savory flavors. We raise a glass and learn to cheer: "Một, hai, ba, dzô!" It\'s the perfect ending to a memorable evening before we comfortably take you back to your hotel.', ingredients: 'Stir-fried noodles with snails, grilled scallops with cheese, steamed clams with lemongrass, local beer' },
     ],
     inclusions: [

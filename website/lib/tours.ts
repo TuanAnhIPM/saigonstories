@@ -540,19 +540,19 @@ export const tours: Tour[] = [
       {
         number: 1,
         title: 'The Hidden Local Classic',
-        description: 'We begin the journey from your hotel and head to a hidden local gem — a late-night staple known among Saigon locals for its rich flavors, slow cooking, and the kind of comforting street-side experience visitors rarely find on their own.',
+        description: 'A hidden late-night staple known among Saigon locals for its rich flavors, slow cooking, and the kind of comforting street-side experience visitors rarely find on their own.',
         foods: ['A rich slow-cooked local stew', 'Crusty bread'],
       },
       {
         number: 2,
         title: 'The Sizzling Street Corner',
-        description: 'There will be a lot of food to come on this tour, so we hope you still have some room! Bánh Xèo is a savory Vietnamese crepe — bright yellow and crispy, filled with shrimp, pork, and vegetables, served with sweet chili sauce and pickled sweet sauce for dipping.',
+        description: 'Bright yellow, crispy and impossible to eat quietly — filled with shrimp, pork and vegetables, served with herbs and sweet chili dipping sauce.',
         foods: ['Bánh Xèo (Vietnamese sizzling crepe)', 'Sweet chili dipping sauce', 'Pickled vegetables'],
       },
       {
         number: 3,
         title: 'Smoke & Chinatown by Nights',
-        description: 'Late-night grills, cold drinks, tiny plastic chairs, and the kind of atmosphere that makes Saigon nights unforgettable. Saigon\'s Chinatown comes alive at night. Enjoy grilled dishes and cold beer the way locals do — lively, casual, and full of energy. We learn how to cheer like a Vietnamese: "Một, hai, ba, dzô!"',
+        description: 'Late-night grills, cold drinks, tiny plastic chairs, and the kind of atmosphere that makes Saigon nights unforgettable.\nSaigon\'s Chinatown comes alive at night. Enjoy grilled dishes and cold beer the way locals do — lively, casual, and full of energy.',
         foods: ['Vietnamese BBQ grilled meats', 'Cold local beer'],
       },
       {

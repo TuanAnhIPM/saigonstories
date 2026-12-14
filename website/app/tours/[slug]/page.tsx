@@ -34,7 +34,14 @@ export default async function TourDetailPage(props: PageProps<'/tours/[slug]'>) 
             <Link href="/tours" className="inline-flex items-center gap-2 text-muted text-sm hover:text-terracotta transition-colors w-fit">
               <ArrowLeft size={14} /> All Tours
             </Link>
-            {tour.badge === 'Best Seller' && (
+            {tour.comingSoon && (
+              <div className="w-fit">
+                <span className="bg-espresso text-white text-xs font-black tracking-widest uppercase px-4 py-2 rounded-lg">
+                  Coming Soon
+                </span>
+              </div>
+            )}
+            {!tour.comingSoon && tour.badge === 'Best Seller' && (
               <div className="w-fit">
                 <span className="bg-[#4a5a28] text-white text-xs font-black tracking-widest uppercase px-4 py-2 block leading-tight rounded-lg">
                   <span className="block">Best</span><span className="block">Seller</span>
@@ -199,24 +206,36 @@ export default async function TourDetailPage(props: PageProps<'/tours/[slug]'>) 
         <div className="lg:col-span-1">
           <div className="sticky top-24 flex flex-col gap-6">
             {/* Pricing */}
-            <div className="bg-white rounded-2xl shadow-sm p-6">
-              <h3 className="font-heading text-espresso text-xl font-bold mb-5">Pricing</h3>
-              <div className="flex flex-col gap-3 mb-5">
-                {tour.pricing.map((tier) => (
-                  <div key={tier.group} className="flex items-start justify-between py-2.5 border-b border-sand last:border-0 gap-2">
-                    <div>
-                      <span className="text-sm text-espresso-light block">{tier.group}</span>
-                      {tier.note && <span className="text-xs text-terracotta">{tier.note}</span>}
-                    </div>
-                    <span className="font-semibold text-red-600 shrink-0">${tier.price} <span className="text-xs font-normal text-muted-light">/ person</span></span>
-                  </div>
-                ))}
+            {tour.comingSoon ? (
+              <div className="bg-white rounded-2xl shadow-sm p-6">
+                <h3 className="font-heading text-espresso text-xl font-bold mb-3">Not open for booking yet</h3>
+                <p className="text-sm text-espresso-light leading-relaxed mb-5">
+                  We&apos;re still putting the final touches to this experience. Prices and departure dates will be announced soon — message us and we&apos;ll let you know the moment it opens.
+                </p>
+                <Link href="/contact" className="block bg-espresso text-cream text-center font-medium px-6 py-3.5 rounded-full hover:bg-espresso-light transition-colors w-full">
+                  Notify Me
+                </Link>
               </div>
-              <Link href="/contact" className="block bg-terracotta text-cream text-center font-medium px-6 py-3.5 rounded-full hover:bg-terracotta-dark transition-colors w-full">
-                Book This Tour
-              </Link>
-              <p className="text-xs text-center text-muted mt-3">50% deposit to book · Balance after tour · Free cancellation 24h+</p>
-            </div>
+            ) : (
+              <div className="bg-white rounded-2xl shadow-sm p-6">
+                <h3 className="font-heading text-espresso text-xl font-bold mb-5">Pricing</h3>
+                <div className="flex flex-col gap-3 mb-5">
+                  {tour.pricing.map((tier) => (
+                    <div key={tier.group} className="flex items-start justify-between py-2.5 border-b border-sand last:border-0 gap-2">
+                      <div>
+                        <span className="text-sm text-espresso-light block">{tier.group}</span>
+                        {tier.note && <span className="text-xs text-terracotta">{tier.note}</span>}
+                      </div>
+                      <span className="font-semibold text-red-600 shrink-0">${tier.price} <span className="text-xs font-normal text-muted-light">/ person</span></span>
+                    </div>
+                  ))}
+                </div>
+                <Link href="/contact" className="block bg-terracotta text-cream text-center font-medium px-6 py-3.5 rounded-full hover:bg-terracotta-dark transition-colors w-full">
+                  Book This Tour
+                </Link>
+                <p className="text-xs text-center text-muted mt-3">50% deposit to book · Balance after tour · Free cancellation 24h+</p>
+              </div>
+            )}
 
             {/* Ways to Pay */}
             <div className="bg-cream-dark rounded-2xl p-6">

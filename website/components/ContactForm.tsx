@@ -103,7 +103,7 @@ export default function ContactForm() {
           <select id="tour" name="tour" required className={inputClass}>
             <option value="">Select a tour</option>
             {tours.map((t) => (
-              <option key={t.slug} value={t.slug}>{t.title}</option>
+              <option key={t.slug} value={t.slug}>{t.title}{t.comingSoon ? ' (coming soon)' : ''}</option>
             ))}
             <option value="not-sure">Not sure yet — help me choose</option>
           </select>

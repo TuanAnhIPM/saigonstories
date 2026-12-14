@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { X, ChevronDown } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import type { TourLink } from '@/lib/tours'
 
 const navLinks = [
   { href: '/',       label: 'Home' },
@@ -13,15 +14,7 @@ const navLinks = [
   { href: '/contact',label: 'Contact' },
 ]
 
-const tourDropdown = [
-  { href: '/tours/food-tour-scooter',        label: 'Food Tour by Scooter' },
-  { href: '/tours/walking-food-tour',         label: 'Evening Walking Food Tour' },
-  { href: '/tours/history-culture',           label: 'History & Culture by Scooter' },
-  { href: '/tours/taste-sightseeing',         label: 'Saigon After Dark: Bites & Sights' },
-  { href: '/tours/premium-seafood-rooftop',   label: 'The Ultimate Saigon Food by Bike' },
-]
-
-export default function Navbar() {
+export default function Navbar({ tourDropdown }: { tourDropdown: TourLink[] }) {
   const [open, setOpen] = useState(false)
   const [toursOpen, setToursOpen] = useState(false)
 

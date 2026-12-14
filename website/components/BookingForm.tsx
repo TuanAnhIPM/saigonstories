@@ -3,13 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Calendar, ChevronDown } from 'lucide-react'
-
-const tours = [
-  { name: 'Food Tour by Scooter',          icon: '🛵', time: '3.5–4 hrs · Morning / Afternoon / Evening' },
-  { name: 'Evening Walking Food Tour',      icon: '🚶', time: '3.5–4 hrs · Evening' },
-  { name: 'History & Culture by Scooter',   icon: '🏛️', time: '3.5–4 hrs · Morning / Afternoon / Evening' },
-  { name: 'Bites & Sights by Scooter',      icon: '🌃', time: '3.5–4 hrs · Morning / Afternoon / Evening' },
-]
+import type { TourBookingOption } from '@/lib/tours'
 
 const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -157,7 +151,7 @@ function Stepper({ value, onChange, min = 0, max = 20, label }: {
   )
 }
 
-export default function BookingForm() {
+export default function BookingForm({ tours }: { tours: TourBookingOption[] }) {
   const [tour, setTour] = useState('')
   const [date, setDate] = useState('')
   const [guests, setGuests] = useState(2)

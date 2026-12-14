@@ -1,5 +1,6 @@
 import { Phone, MapPin, Clock } from 'lucide-react'
 import BookingForm from '@/components/BookingForm'
+import { tourBookingOptions } from '@/lib/tours'
 
 export const metadata = {
   title: "Book a Tour — Saigon's Stories",
@@ -93,7 +94,7 @@ export default function ContactPage() {
 
         {/* Booking form */}
         <div className="lg:col-span-2">
-          <BookingForm />
+          <BookingForm tours={tourBookingOptions} />
         </div>
       </section>
     </>

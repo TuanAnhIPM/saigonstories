@@ -54,6 +54,8 @@ export type Tour = {
   minGuests?: number
   itineraryIntro?: string
   aboutSections?: AboutSection[]
+  /** Not bookable yet — shown on the site as "Coming Soon" (no price, no booking). */
+  comingSoon?: boolean
 }
 
 export const tours: Tour[] = [
@@ -151,7 +153,7 @@ export const tours: Tour[] = [
   {
     slug: 'walking-food-tour',
     title: 'Evening Walking Food Tour by Car',
-    shortTitle: 'Walking Food Tour',
+    shortTitle: 'Evening Walking Food Tour',
     category: 'food',
     badge: '',
     tagline: 'Arrive by Grab car, stroll on foot — 10 signature Saigon dishes across 5 stops in one unforgettable evening',
@@ -283,7 +285,7 @@ export const tours: Tour[] = [
   {
     slug: 'history-culture',
     title: 'History & Culture by Scooter (Morning / Afternoon / Evening)',
-    shortTitle: 'History & Culture',
+    shortTitle: 'History & Culture by Scooter',
     category: 'history',
     badge: 'Best Seller',
     tagline: 'Hidden apartments, weapon bunkers, flower markets — Saigon\'s layers of history come alive',
@@ -424,7 +426,7 @@ export const tours: Tour[] = [
   {
     slug: 'taste-sightseeing',
     title: '7 Food Tour & Sightseeing by Scooter (Morning / Afternoon / Evening)',
-    shortTitle: 'Bites & Sights by Scooter',
+    shortTitle: '7 Food Tour & Sightseeing by Scooter',
     category: 'combo',
     badge: '',
     tagline: 'Seven iconic bites, one scooter ride — food, sights and stories all in one tour',
@@ -508,9 +510,10 @@ export const tours: Tour[] = [
   {
     slug: 'premium-seafood-rooftop',
     title: 'Premium 10 Tastes by Scooter (Evening)',
-    shortTitle: 'Premium 10 Tastes',
+    shortTitle: 'Premium 10 Tastes by Scooter',
     category: 'food',
     badge: 'Premium',
+    comingSoon: true,
     tagline: 'Premium Food Journey After Dark — beyond the tourist streets lies the real Saigon',
     duration: '4 – 5 hours',
     departureTimes: ['05:00 PM', '05:30 PM', '06:00 PM'],
@@ -613,6 +616,93 @@ export function getTourBySlug(slug: string): Tour | undefined {
 export function getToursByCategory(category: TourCategory): Tour[] {
   return tours.filter((t) => t.category === category)
 }
+
+/**
+ * Tours guests can book right now (everything that is not flagged comingSoon).
+ */
+export const bookableTours: Tour[] = tours.filter((t) => !t.comingSoon)
+
+/** Emoji shown next to each tour in the booking form. */
+export const tourIcons: Record<string, string> = {
+  'food-tour-scooter': '🛵',
+  'walking-food-tour': '🚶',
+  'history-culture': '🏛️',
+  'taste-sightseeing': '🌃',
+  'premium-seafood-rooftop': '⭐',
+}
+
+/** 'Morning / Afternoon / Evening' derived from a tour's departure times. */
+function timeOfDay(times: string[]): string {
+  const hours = times.map((t) => {
+    const [clock, meridiem] = t.split(' ')
+    const h = parseInt(clock.split(':')[0], 10) % 12
+    return meridiem === 'PM' ? h + 12 : h
+  })
+  const parts: string[] = []
+  if (hours.some((h) => h < 12)) parts.push('Morning')
+  if (hours.some((h) => h >= 12 && h < 17)) parts.push('Afternoon')
+  if (hours.some((h) => h >= 17)) parts.push('Evening')
+  return parts.join(' / ')
+}
+
+export type TourLink = { href: string; label: string }
+
+/** Tour names + links for the navbar and footer — every tour, in site order. */
+export const tourLinks: TourLink[] = tours.map((t) => ({
+  href: `/tours/${t.slug}`,
+  label: t.comingSoon ? `${t.shortTitle} — Coming Soon` : t.shortTitle,
+}))
+
+/** Same list, bookable tours only (footer quick links). */
+export const bookableTourLinks: TourLink[] = bookableTours.map((t) => ({
+  href: `/tours/${t.slug}`,
+  label: t.shortTitle,
+}))
+
+export type TourBookingOption = { slug: string; name: string; icon: string; time: string }
+
+/** The tour cards in the booking form — names must match the rest of the site. */
+export const tourBookingOptions: TourBookingOption[] = bookableTours.map((t) => ({
+  slug: t.slug,
+  name: t.shortTitle,
+  icon: tourIcons[t.slug] ?? '🛵',
+  time: [
+    t.duration.replace(/\s*–\s*/, '–').replace(' hours', ' hrs'),
+    timeOfDay(t.departureTimes),
+    t.minGuests ? `Min ${t.minGuests} guests` : '',
+  ]
+    .filter(Boolean)
+    .join(' · '),
+}))
+
+export type TourPriceRow = {
+  slug: string
+  name: string
+  adult: string
+  group: string
+  discount: string
+  child: string
+}
+
+/** Rows of the pricing table on the home page, straight from the tour data. */
+export const tourPriceRows: TourPriceRow[] = bookableTours.map((t) => {
+  const child = t.pricing.find((p) => p.group.toLowerCase().includes('children'))
+  const group = t.pricing.find((p) => p.group.includes('11+'))
+  const adult =
+    t.pricing.find((p) => p !== child && p !== group && !p.group.startsWith('1 guest')) ?? t.pricing[0]
+  const percent = group?.note?.match(/(\d+)%/)?.[1]
+  return {
+    slug: t.slug,
+    name: t.minGuests ? `${t.shortTitle} *` : t.shortTitle,
+    adult: `$${adult.price}`,
+    group: group ? `$${group.price}` : '—',
+    discount: percent ? `−${percent}%` : '',
+    child: child ? `$${child.price}` : '—',
+  }
+})
+
+/** Tours that are announced but not bookable yet — used for the pricing footnote. */
+export const comingSoonTours: Tour[] = tours.filter((t) => t.comingSoon)
 
 export const categoryLabels: Record<TourCategory, string> = {
   food: 'Food Tours',

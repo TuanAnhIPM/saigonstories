@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Playfair_Display, Inter, Great_Vibes } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
+import { tourLinks } from '@/lib/tours'
 import Footer from '@/components/Footer'
 import FloatingButtons from '@/components/FloatingButtons'
 
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable} ${greatVibes.variable}`}>
       <body className="antialiased">
-        <Navbar />
+        <Navbar tourDropdown={tourLinks} />
         <main>{children}</main>
         <Footer />
         <FloatingButtons />

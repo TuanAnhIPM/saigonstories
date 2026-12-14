@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Mail, Phone, MapPin } from 'lucide-react'
+import { bookableTourLinks } from '@/lib/tours'
 
 function InstagramIcon() {
   return (
@@ -64,9 +65,7 @@ export default function Footer() {
           <ul className="flex flex-col gap-3 text-sm">
             {[
               { href: '/tours', label: 'All Tours' },
-              { href: '/tours/food-tour-scooter', label: 'Food by Scooter' },
-              { href: '/tours/walking-food-tour', label: 'Walking Food Tour' },
-              { href: '/tours/history-culture', label: 'History & Culture' },
+              ...bookableTourLinks,
               { href: '/about', label: 'About Us' },
               { href: '/contact', label: 'Book a Tour' },
             ].map((l) => (

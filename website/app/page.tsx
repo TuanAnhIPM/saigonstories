@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Clock, ArrowRight } from 'lucide-react'
-import { tours } from '@/lib/tours'
+import { tours, tourPriceRows, comingSoonTours } from '@/lib/tours'
 import HeroSection from '@/components/HeroSection'
 import StatsBar from '@/components/StatsBar'
 import TrustBar from '@/components/TrustBar'
@@ -167,24 +167,24 @@ export default function HomePage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    { name: 'Food Tour by Scooter',         p1: '$38', p2: '$32', disc: '−15%', chd: '$28' },
-                    { name: 'Walking Food Tour *',           p1: '$38', p2: '$27', disc: '−30%', chd: '$28' },
-                    { name: 'History & Culture by Scooter', p1: '$33', p2: '$28', disc: '−15%', chd: '$25' },
-                    { name: 'Bites & Sights by Scooter',    p1: '$34', p2: '$29', disc: '−15%', chd: '$25' },
-                    { name: 'Premium 10 Tastes',              p1: '$45', p2: '$38', disc: '−15%', chd: '$34' },
-                  ].map((row, i) => (
-                    <tr key={row.name} className={i % 2 === 0 ? 'bg-cream' : 'bg-sand-light'}>
+                  {tourPriceRows.map((row, i) => (
+                    <tr key={row.slug} className={i % 2 === 0 ? 'bg-cream' : 'bg-sand-light'}>
                       <td className="py-4 px-6 font-medium text-espresso">{row.name}</td>
-                      <td className="py-4 px-4 text-center text-red-600 font-semibold">{row.p1}</td>
-                      <td className="py-4 px-4 text-center text-red-600 font-semibold">{row.p2} <span className="text-muted font-normal text-xs">({row.disc})</span></td>
-                      <td className="py-4 px-4 text-center text-red-600 font-semibold hidden sm:table-cell">{row.chd}</td>
+                      <td className="py-4 px-4 text-center text-red-600 font-semibold">{row.adult}</td>
+                      <td className="py-4 px-4 text-center text-red-600 font-semibold">
+                        {row.group}
+                        {row.discount && <span className="text-muted font-normal text-xs"> ({row.discount})</span>}
+                      </td>
+                      <td className="py-4 px-4 text-center text-red-600 font-semibold hidden sm:table-cell">{row.child}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-muted-light mt-3 px-1">* Walking Food Tour requires min. 2 guests. Solo supplement +$8 (~200,000 VND) applies for 1 guest. Children under 5: free (1 per family).</p>
+            {comingSoonTours.map((t) => (
+              <p key={t.slug} className="text-xs text-muted-light mt-3 px-1">{t.title} — coming soon, pricing to be announced.</p>
+            ))}
+            <p className="text-xs text-muted-light mt-1 px-1">* Evening Walking Food Tour requires min. 2 guests. Solo supplement +$8 (~200,000 VND) applies for 1 guest. Children under 5: free (1 per family).</p>
           </AnimatedSection>
 
           <div className="mt-6 text-center text-xs text-muted-light space-y-1">

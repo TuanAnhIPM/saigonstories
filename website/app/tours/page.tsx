@@ -29,7 +29,11 @@ export default function ToursPage() {
             <Link
               key={tour.slug}
               href={`/tours/${tour.slug}`}
-              className="group block bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+              className={`group block bg-white rounded-3xl overflow-hidden shadow-md transition-all duration-300 ${
+                tour.comingSoon
+                  ? 'opacity-60 hover:opacity-90 hover:shadow-lg'
+                  : 'hover:shadow-2xl hover:-translate-y-2'
+              }`}
             >
               {(() => {
                 const adultTier = tour.pricing.find(p => !p.group.toLowerCase().includes('children') && !p.group.toLowerCase().includes('1 guest')) ?? tour.pricing[0]
@@ -43,20 +47,28 @@ export default function ToursPage() {
                         alt={tour.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className={`object-cover group-hover:scale-110 transition-transform duration-700 ${tour.slug === 'food-tour-scooter' ? 'object-[25%]' : 'object-center'}`}
+                        className={`object-cover group-hover:scale-110 transition-transform duration-700 ${tour.slug === 'food-tour-scooter' ? 'object-[25%]' : 'object-center'} ${tour.comingSoon ? 'blur-[3px] grayscale-[60%] scale-105' : ''}`}
                       />
-                      {(tour.badge === 'Best Seller' || tour.badge === 'Premium') && (
+                      {tour.comingSoon ? (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <span className="bg-espresso/90 text-cream text-sm font-black tracking-[0.2em] uppercase px-6 py-3 rounded-full shadow-lg">
+                            Coming Soon
+                          </span>
+                        </div>
+                      ) : (tour.badge === 'Best Seller' || tour.badge === 'Premium') && (
                         <div className="absolute top-0 left-0">
                           <span className={`text-white text-xs font-black tracking-widest uppercase px-4 py-2.5 block leading-tight rounded-br-xl ${tour.badge === 'Premium' ? 'bg-amber-600' : 'bg-[#4a5a28]'}`}>
                             {tour.badge.split(' ').map((w, i) => <span key={i} className="block">{w}</span>)}
                           </span>
                         </div>
                       )}
-                      <div className="absolute bottom-4 right-4">
-                        <span className="bg-white/95 text-red-600 text-base font-black px-3 py-1.5 rounded-full shadow">
-                          ${adultTier.price}
-                        </span>
-                      </div>
+                      {!tour.comingSoon && (
+                        <div className="absolute bottom-4 right-4">
+                          <span className="bg-white/95 text-red-600 text-base font-black px-3 py-1.5 rounded-full shadow">
+                            ${adultTier.price}
+                          </span>
+                        </div>
+                      )}
                     </div>
 
                     <div className="p-6 flex flex-col gap-3">
@@ -82,15 +94,19 @@ export default function ToursPage() {
 
                       <div className="flex items-center justify-between mt-3 pt-4 border-t border-sand">
                         <div className="flex flex-col gap-0.5">
-                          {groupTier && (
-                            <span className="text-xs text-muted-light">{groupTier.note}</span>
-                          )}
-                          {childTier && (
-                            <span className="text-xs text-muted-light">Children 5–10 yrs: <span className="text-red-600 font-semibold">${childTier.price}</span>/person</span>
+                          {!tour.comingSoon && (
+                            <>
+                              {groupTier && (
+                                <span className="text-xs text-muted-light">{groupTier.note}</span>
+                              )}
+                              {childTier && (
+                                <span className="text-xs text-muted-light">Children 5–10 yrs: <span className="text-red-600 font-semibold">${childTier.price}</span>/person</span>
+                              )}
+                            </>
                           )}
                         </div>
                         <span className="flex items-center gap-1 text-terracotta text-sm font-semibold group-hover:gap-2 transition-all">
-                          View <ArrowRight size={14} />
+                          {tour.comingSoon ? 'Preview' : 'View'} <ArrowRight size={14} />
                         </span>
                       </div>
                     </div>
